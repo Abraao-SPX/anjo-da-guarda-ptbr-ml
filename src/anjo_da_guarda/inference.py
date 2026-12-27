@@ -326,6 +326,36 @@ class AnjoDaGuardaPredictor:
         """Analisa uma única mensagem e retorna avaliação probabilística."""
         return self.predict_batch([text])[0]
 
+    def predict_with_probs(self, text: str) -> tuple[RiskAssessment, list[float]]:
+        """Analisa uma única mensagem e retorna `(RiskAssessment, probs_13_classes)` exatas."""
+        if self.session is None or self.tokenizer is None:
+            res = heuristic_fallback(text, alert_threshold=self.alert_threshold)
+            return res, _one_hot_soft(res.predicted_label, res.confidence, self.labels)
+
+        import numpy as np
+
+        normalized = normalize_text(text)
+        sig = extract_signals(text)
+        enc = self.tokenizer.encode(normalized)
+        input_names = {inp.name for inp in self.session.get_inputs()}
+        feed: dict[str, Any] = {
+            "input_ids": np.array([enc.ids], dtype=np.int64),
+            "attention_mask": np.array([enc.attention_mask], dtype=np.int64),
+        }
+        if "token_type_ids" in input_names:
+            feed["token_type_ids"] = np.array([enc.type_ids], dtype=np.int64)
+
+        logits = self.session.run(None, feed)[0][0]
+        probs = softmax([float(x) for x in logits], temperature=self.temperature)
+        assessment = assess_risk(
+            probs,
+            self.labels,
+            signals=sig,
+            alert_threshold=self.alert_threshold,
+            source=self.active_mode,
+        )
+        return assessment, probs
+
     def predict_batch(self, texts: list[str]) -> list[RiskAssessment]:
         """Analisa um lote de mensagens em CPU via ONNX (ou fallback heurístico)."""
         if self.session is None or self.tokenizer is None:

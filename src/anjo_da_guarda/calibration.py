@@ -171,6 +171,7 @@ def assess_risk(
     *,
     signals: TextSignals | None = None,
     alert_threshold: float = 0.45,
+    scam_alert_threshold: float = 0.78,
     top_n: int = 3,
     source: str = "model",
 ) -> RiskAssessment:
@@ -188,9 +189,11 @@ def assess_risk(
     normal_prob = prob_by_label.get("NORMAL", 0.0)
     scam_probability = max(0.0, min(1.0, 1.0 - normal_prob))
 
-    should_alert = (
-        predicted_label != "NORMAL" and confidence >= alert_threshold
-    ) or scam_probability >= 0.60
+    should_alert = (predicted_label != "NORMAL" and confidence >= alert_threshold) or (
+        predicted_label == "NORMAL"
+        and scam_probability >= scam_alert_threshold
+        and normal_prob < 0.35
+    )
 
     meta = get_label_metadata(predicted_label)
     if not should_alert:

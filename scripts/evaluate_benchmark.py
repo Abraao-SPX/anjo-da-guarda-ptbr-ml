@@ -176,15 +176,15 @@ def main(argv: list[str] | None = None) -> int:
 
     for rec in records:
         t0 = time.perf_counter()
-        result = (
-            predictor.predict(rec.text) if predictor is not None else heuristic_fallback(rec.text)
-        )
+        if predictor is not None:
+            result, full_probs = predictor.predict_with_probs(rec.text)
+        else:
+            result = heuristic_fallback(rec.text)
+            full_probs = _probs_vector_from_assessment(result.predicted_label, result.confidence)
         latencies_ms.append((time.perf_counter() - t0) * 1000.0)
         preds.append(result.predicted_label)
         alerts.append(result.should_alert)
-        probs_matrix.append(
-            _probs_vector_from_assessment(result.predicted_label, result.confidence)
-        )
+        probs_matrix.append(full_probs)
 
     metrics = _compute_metrics(records, preds, alerts, probs_matrix, latencies_ms)
     print(f"Backend: {backend_name} | Arquivo: {args.input}")

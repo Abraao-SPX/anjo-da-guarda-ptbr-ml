@@ -55,3 +55,10 @@ def test_assess_risk_normal_vs_alert() -> None:
     assert scam_res.risk_tier == "CRITICO"
     assert len(scam_res.top_k) == 3
     assert "não confirma fraude" in scam_res.summary_pt
+
+    # NORMAL vencendo com 38% e cauda espalhada nas 12 classes (62%) NÃO deve gerar falso alerta
+    tail_normal_probs = [0.38] + [0.62 / 12] * 12
+    tail_res = assess_risk(tail_normal_probs, LABELS)
+    assert tail_res.predicted_label == "NORMAL"
+    assert not tail_res.should_alert
+    assert tail_res.risk_tier == "BAIXO"
