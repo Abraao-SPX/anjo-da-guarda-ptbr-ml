@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import random
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -31,6 +32,55 @@ REGISTER_INSTRUCTIONS: dict[str, str] = {
         "separadas (p.i.x, c-v-v, s e n h a, g.o.v.b.r) ou leet speak leve (p1x, m4nd4, s3nh4)."
     ),
 }
+
+PERSONAS: tuple[str, ...] = (
+    "aposentado(a) conversando com calma e educação",
+    "filho(a) ou sobrinho(a) adulto jovem apressado(a)",
+    "atendente ou analista institucional cordial e objetivo(a)",
+    "vizinho(a) ou amigo(a) antigo(a) de bairro",
+    "interesse afetivo recente muito gentil",
+    "comprador(a) ou vendedor(a) de classificados online",
+    "entregador(a), motoboy ou prestador(a) de serviço na rua",
+    "advogado(a) ou assistente de escritório jurídico",
+    "gerente de conta, suporte técnico ou central de atendimento",
+    "conhecido(a) de grupo da igreja ou condomínio",
+    "familiar falando do interior ou em viagem de estrada",
+    "recrutador(a) ou representante comercial persuasivo(a)",
+)
+
+CHANNELS: tuple[str, ...] = (
+    "mensagem privada no WhatsApp",
+    "grupo de família ou condomínio no WhatsApp",
+    "SMS curto institucional",
+    "chat interno de aplicativo de relacionamento",
+    "conversa em marketplace (OLX/Mercado Livre)",
+    "DM em rede social (Instagram/Facebook)",
+    "aviso curto recebido por notificação de mensageiro",
+)
+
+REGIONS: tuple[str, ...] = (
+    "português brasileiro neutro urbano",
+    "coloquial do Sudeste (ex.: cara, mano, beleza, pô)",
+    "coloquial do Nordeste (ex.: oxente, meu bem, arretado, visse)",
+    "coloquial do Sul (ex.: tchê, guri, capaz, bem tranquilo)",
+    "coloquial do Centro-Oeste/Norte (ex.: meu chapa, firmeza, mana, rapidão)",
+)
+
+LENGTH_BANDS: tuple[str, ...] = (
+    "curtíssima (entre 4 e 10 palavras)",
+    "curta (entre 10 e 18 palavras)",
+    "média (entre 18 e 35 palavras)",
+    "longa (entre 35 e 65 palavras)",
+)
+
+URGENCY_ANGLES: tuple[str, ...] = (
+    "com urgência imediata e pressão de prazo",
+    "em tom calmo, educado e acolhedor",
+    "em tom burocrático e técnico",
+    "com pequenos erros naturais de digitação ou falta de acento",
+    "citando valores variados (baixo, médio ou alto) de forma realista",
+    "sem mencionar valor monetário explícito",
+)
 
 _JSON_ARRAY_RE = re.compile(r"\[.*\]", re.DOTALL)
 _THINK_BLOCK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
@@ -93,13 +143,45 @@ def build_generation_prompt(
     scenario: ScamScenario,
     register: str,
     n_messages: int = 12,
+    *,
+    batch_index: int = 0,
+    seed: int = 42,
 ) -> tuple[str, str]:
-    """Constrói `(system_prompt, user_prompt)` otimizado para geração diversa sem PII."""
+    """Constrói `(system_prompt, user_prompt)` com alta diversidade combinatória sem PII."""
     if register not in REGISTER_INSTRUCTIONS:
         raise ValueError(
             f"Registro inválido: {register!r}. Opções: {sorted(REGISTER_INSTRUCTIONS)}."
         )
     meta = get_label_metadata(scenario.label)
+
+    # Combinação determinística única por batch para evitar prompts idênticos repetidos
+    rng = random.Random(f"{seed}:{scenario.scenario_id}:{register}:{batch_index}")
+    persona = rng.choice(PERSONAS)
+    channel = rng.choice(CHANNELS)
+    region = rng.choice(REGIONS)
+    length_band = rng.choice(LENGTH_BANDS)
+    urgency_angle = rng.choice(URGENCY_ANGLES)
+    sampled_hints = (
+        rng.sample(
+            scenario.keywords_to_vary,
+            k=min(len(scenario.keywords_to_vary), rng.randint(2, 4)),
+        )
+        if scenario.keywords_to_vary
+        else []
+    )
+    example_amount = rng.choice(
+        (
+            "R$ 35",
+            "R$ 79,90",
+            "R$ 140",
+            "R$ 260",
+            "R$ 490",
+            "R$ 850",
+            "R$ 1.350",
+            "R$ 2.800",
+            "R$ 6.400",
+        )
+    )
 
     system_prompt = (
         "Você é um pesquisador brasileiro de segurança digital criando exemplos sintéticos de "
@@ -110,7 +192,8 @@ def build_generation_prompt(
         "3. ZERO dados pessoais reais (PII): nunca invente CPFs/CNPJs válidos, cartões reais, "
         "telefones completos reais ou e-mails de provedores reais. Use placeholders como "
         "[CPF], [TELEFONE] ou domínios fictícios (.online/.xyz/.invalid) quando necessário.\n"
-        "4. Responda EXCLUSIVAMENTE com um array JSON válido de strings em UTF-8, sem markdown."
+        "4. Cada item do lote deve ter uma abertura e uma construção completamente distintas dos demais.\n"
+        "5. Responda EXCLUSIVAMENTE com um array JSON válido de strings em UTF-8, sem markdown."
     )
 
     hard_neg_note = (
@@ -120,18 +203,24 @@ def build_generation_prompt(
         else ""
     )
     hints = (
-        f"\nElementos para variar naturalmente (não copie todos na mesma frase): "
-        f"{', '.join(scenario.keywords_to_vary)}."
-        if scenario.keywords_to_vary
+        f"\nSugestões de termos para variar naturalmente (use no máximo 1–2 por frase): "
+        f"{', '.join(sampled_hints)}."
+        if sampled_hints
         else ""
     )
 
     user_prompt = (
-        f"Gere exatamente {n_messages} mensagens DIFERENTES em PT-BR para a classe "
+        f"Lote #{batch_index + 1}: gere exatamente {n_messages} mensagens INÉDITAS em PT-BR para a classe "
         f"{meta.name} ({meta.display_name_pt}).\n"
         f"Cenário: {scenario.title}\n"
         f"Descrição do padrão: {scenario.description}{hard_neg_note}\n"
-        f"Registro de escrita: {REGISTER_INSTRUCTIONS[register]}{hints}\n"
+        f"Registro de escrita: {REGISTER_INSTRUCTIONS[register]}\n"
+        f"Contexto deste lote:\n"
+        f"- Persona do remetente: {persona}\n"
+        f"- Canal simulado: {channel}\n"
+        f"- Sabor linguístico: {region}\n"
+        f"- Faixa de tamanho predominante: {length_band}\n"
+        f"- Tom/ângulo: {urgency_angle} (se citar valor, varie em torno de exemplos como {example_amount}, não repita o mesmo número){hints}\n"
         "Não repita começos idênticos entre as mensagens. Retorne somente o array JSON."
     )
     return system_prompt, user_prompt

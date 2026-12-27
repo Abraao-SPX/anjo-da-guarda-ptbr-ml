@@ -37,6 +37,18 @@ def test_build_prompt_all_registers() -> None:
         assert "8 mensagens" in usr_p
 
 
+def test_build_prompt_varies_across_batches() -> None:
+    scenarios = load_scenarios(SCENARIOS_PATH)
+    sample = scenarios[0]
+    prompts = {
+        build_generation_prompt(sample, register="whatsapp_informal", n_messages=10, batch_index=i)[
+            1
+        ]
+        for i in range(6)
+    }
+    assert len(prompts) == 6
+
+
 def test_parse_generated_messages_handles_think_and_fences() -> None:
     raw = '<think>raciocinio</think>\n```json\n["Primeira msg", "Segunda msg", ""]\n```'
     parsed = parse_generated_messages(raw)

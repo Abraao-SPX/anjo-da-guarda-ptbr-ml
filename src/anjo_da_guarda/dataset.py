@@ -6,6 +6,7 @@ import csv
 import json
 import random
 import re
+import zlib
 from collections import Counter, defaultdict
 from collections.abc import Iterable, Sequence
 from dataclasses import asdict, dataclass, field
@@ -16,6 +17,17 @@ from anjo_da_guarda.preprocessing import normalize_text, strip_accents
 from anjo_da_guarda.taxonomy import LABELS
 
 _ALNUM_WS_RE = re.compile(r"[^a-z0-9]+")
+_MINHASH_PRIME = 4294967311  # menor primo > 2^32
+# 16 funções de hash determinísticas (4 bandas × 4 hashes) para MinHash LSH O(N)
+_MINHASH_SEEDS: tuple[tuple[int, int], ...] = tuple(
+    (
+        (0x9E3779B1 ^ (i * 0x85EBCA77)) & 0xFFFFFFFF | 1,
+        (0xC2B2AE3D ^ (i * 0x27D4EB2F)) & 0xFFFFFFFF,
+    )
+    for i in range(1, 17)
+)
+_LSH_BANDS = 4
+_LSH_ROWS = 4
 
 
 @dataclass(frozen=True)
@@ -82,18 +94,35 @@ def jaccard_similarity(a: frozenset[str], b: frozenset[str]) -> float:
     return len(a & b) / len(a | b)
 
 
+def _minhash_signature(grams: frozenset[str]) -> tuple[int, ...]:
+    """Calcula assinatura MinHash determinística de 16 hashes a partir de n-gramas."""
+    if not grams:
+        return (0,) * len(_MINHASH_SEEDS)
+    base_hashes = [zlib.crc32(g.encode("utf-8")) & 0xFFFFFFFF for g in grams]
+    signature: list[int] = []
+    for mult, offset in _MINHASH_SEEDS:
+        min_val = _MINHASH_PRIME
+        for bh in base_hashes:
+            val = (bh * mult + offset) % _MINHASH_PRIME
+            if val < min_val:
+                min_val = val
+        signature.append(min_val)
+    return tuple(signature)
+
+
 def deduplicate_records(
     records: Sequence[DatasetRecord],
     *,
     jaccard_threshold: float = 0.82,
     ngram_size: int = 4,
 ) -> tuple[list[DatasetRecord], int]:
-    """Remove duplicatas exatas e quase-duplicatas (templates parecidos) via indexação por prefixo."""
+    """Remove duplicatas exatas e quase-duplicatas em tempo O(N) via MinHash LSH (4 bandas × 4 hashes)."""
     kept: list[DatasetRecord] = []
     seen_fp: set[str] = set()
     kept_grams: list[frozenset[str]] = []
-    # Buckets simples por n-gramas âncora para evitar comparação O(N^2) completa
-    buckets: dict[str, list[int]] = defaultdict(list)
+    band_buckets: list[dict[tuple[int, ...], list[int]]] = [
+        defaultdict(list) for _ in range(_LSH_BANDS)
+    ]
     removed = 0
 
     for rec in records:
@@ -103,11 +132,14 @@ def deduplicate_records(
             continue
 
         grams = char_ngrams(rec.text, n=ngram_size)
-        sorted_grams = sorted(grams)
-        anchors = sorted_grams[:4] if len(sorted_grams) >= 4 else sorted_grams
+        sig = _minhash_signature(grams)
+        band_keys = [sig[b * _LSH_ROWS : (b + 1) * _LSH_ROWS] for b in range(_LSH_BANDS)]
+
         candidate_indices: set[int] = set()
-        for anchor in anchors:
-            candidate_indices.update(buckets.get(anchor, ()))
+        for b_idx, key in enumerate(band_keys):
+            bucket = band_buckets[b_idx].get(key)
+            if bucket:
+                candidate_indices.update(bucket)
 
         is_near_dup = False
         for idx in candidate_indices:
@@ -123,8 +155,8 @@ def deduplicate_records(
         seen_fp.add(fp)
         kept.append(rec)
         kept_grams.append(grams)
-        for anchor in anchors:
-            buckets[anchor].append(new_idx)
+        for b_idx, key in enumerate(band_keys):
+            band_buckets[b_idx][key].append(new_idx)
 
     return kept, removed
 

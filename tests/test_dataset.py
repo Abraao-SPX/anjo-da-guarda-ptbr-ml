@@ -17,11 +17,59 @@ def test_deduplicate_removes_exact_and_near_duplicates() -> None:
         DatasetRecord("1", "Bom dia querida, vamos tomar café sábado?", "NORMAL", "s1"),
         DatasetRecord("2", "bom dia querida vamos tomar cafe sabado", "NORMAL", "s1"),
         DatasetRecord("3", "Bom dia querida, vamos tomar café sábado!", "NORMAL", "s1"),
-        DatasetRecord("4", "Oi mae troquei de numero salva esse aqui", "FALSO_INTERMEDIARIO", "s2"),
+        DatasetRecord(
+            "4",
+            "Oi mae troquei de numero salva esse aqui por favor",
+            "FALSO_INTERMEDIARIO",
+            "s2",
+        ),
+        DatasetRecord(
+            "5",
+            "Oi mae troquei de numero salva esse aqui por favor!",
+            "FALSO_INTERMEDIARIO",
+            "s2",
+        ),
     ]
     kept, removed = deduplicate_records(records, jaccard_threshold=0.82)
     assert len(kept) == 2
+    assert removed == 3
+
+
+def test_deduplicate_lsh_scales_fast_on_2000_records() -> None:
+    import time
+
+    records = [
+        DatasetRecord(
+            f"r-{i}",
+            f"Conversa unica numero {i} sobre assunto {i * 7 % 997} na cidade {i * 13 % 509}",
+            "NORMAL",
+            "s1",
+        )
+        for i in range(2000)
+    ]
+    # Adiciona quase-duplicatas explícitas para validar recall do LSH
+    records.append(
+        DatasetRecord(
+            "dup-1",
+            "Conversa unica numero 10 sobre assunto 70 na cidade 130.",
+            "NORMAL",
+            "s1",
+        )
+    )
+    records.append(
+        DatasetRecord(
+            "dup-2",
+            "Conversa unica numero 25 sobre assunto 175 na cidade 325!",
+            "NORMAL",
+            "s1",
+        )
+    )
+    t0 = time.perf_counter()
+    kept, removed = deduplicate_records(records, jaccard_threshold=0.82)
+    elapsed = time.perf_counter() - t0
+    assert elapsed < 3.0, f"Deduplicação LSH lenta demais: {elapsed:.2f}s"
     assert removed == 2
+    assert len(kept) == 2000
 
 
 def test_group_stratified_split_has_zero_overlap_and_all_labels() -> None:
