@@ -91,9 +91,18 @@ uvicorn anjo_da_guarda.api:app --host 127.0.0.1 --port 8001
 3. **`notebooks/03_avaliar_benchmark_adversarial_colab.ipynb`** *(CPU)* — gera relatório completo de F1, FPR em *hard negatives*, ECE e análise de erros.
 4. **`notebooks/04_publicar_huggingface_colab.ipynb`** *(CPU — 0 GPU)* — publica Model, Dataset e Space no Hugging Face Hub.
 
-## Status das métricas
+## Resultados Reais (v2.2 — 121.085 mensagens únicas PT-BR)
 
-As métricas finais de **BERTimbau Base (ONNX INT8)** serão publicadas em [`docs/HF_MODEL_CARD.md`](docs/HF_MODEL_CARD.md) após a execução do pipeline no Colab Pro. Nenhuma métrica sintética ou artificial é reportada aqui.
+| Modelo | `test_split` (`12.099`) | `golden_adversarial` (`130`) | `blind_stress` (`65`) | Tamanho / Latência CPU |
+| :--- | :---: | :---: | :---: | :---: |
+| Heurístico corrigido | — | `68,46%` / `0,7235` F1 | — | stdlib / `0,26 ms` |
+| Baseline TF-IDF + LogisticRegression | `90,92%` / `0,9085` F1 | `94,62%` / `0,9461` F1 | `96,92%` / `0,9689` F1 | — |
+| **BERTimbau Base v2.2 (FP32)** | **`95,52%` / `0,9541` F1** | **`96,15%` / `0,9609` F1** | **`100,00%` / `1,0000` F1** | `415,81 MB` / `23,65 ms` |
+| **BERTimbau Base v2.2 (`model_int8.onnx`)** | — | **`95,38%` / `0,9543` F1** | **`100,00%` / `1,0000` F1** | **`104,70 MB` / `11,58 ms`** |
+
+- **Significância estatística (`test_split`, `n = 12.099`):** McNemar $\chi^2 = 364.12$ (`p < 1e-6`), Bootstrap Macro-F1 **`+0,0456`** (IC 95% `[+0,0405, +0,0505]`) sobre o baseline TF-IDF.
+- **Calibração (`Temperature Scaling`, `T = 1.1569`):** ECE na validação `0,0205` → **`0,0136`**; F1 binário de golpe **`0,9880`** com `HN_FPR = 2,68%`.
+- **Hugging Face:** [Model](https://huggingface.co/Abraao-SPX/anjo-da-guarda-ptbr) · [Dataset](https://huggingface.co/datasets/Abraao-SPX/anjo-da-guarda-ptbr-dataset) · [Demo Space (CPU)](https://huggingface.co/spaces/Abraao-SPX/anjo-da-guarda-ptbr-demo)
 
 ## Documentação adicional
 

@@ -88,6 +88,9 @@ def _collect_plan(args: argparse.Namespace) -> list[tuple[str, str, Path, str]]:
         blind = REPO_ROOT / "data" / "benchmarks" / "blind_stress_ptbr.jsonl"
         if blind.is_file():
             plan.append((args.dataset_repo, "dataset", blind, "benchmarks/blind_stress_ptbr.jsonl"))
+        blind = REPO_ROOT / "data" / "benchmarks" / "blind_stress_ptbr.jsonl"
+        if blind.is_file():
+            plan.append((args.dataset_repo, "dataset", blind, "benchmarks/blind_stress_ptbr.jsonl"))
         scenarios = REPO_ROOT / "data" / "scenarios" / "scam_scenarios_ptbr.json"
         if scenarios.is_file():
             plan.append(
