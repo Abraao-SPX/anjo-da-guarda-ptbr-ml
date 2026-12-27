@@ -6,6 +6,7 @@ from anjo_da_guarda.dataset import (
     DatasetRecord,
     deduplicate_records,
     group_stratified_split,
+    stratified_split,
     text_fingerprint,
     validate_records,
 )
@@ -102,6 +103,35 @@ def test_group_stratified_split_has_zero_overlap_and_all_labels() -> None:
     # Verifica que nenhum scenario_id vazou entre splits
     assert {r.scenario_id for r in train}.isdisjoint({r.scenario_id for r in test})
     assert {r.scenario_id for r in train}.isdisjoint({r.scenario_id for r in val})
+
+
+def test_stratified_split_preserves_all_scenarios_with_zero_overlap() -> None:
+    records: list[DatasetRecord] = []
+    for lbl in LABELS:
+        for grp_idx in range(2):
+            for msg_idx in range(10):
+                records.append(
+                    DatasetRecord(
+                        id=f"s-{lbl}-{grp_idx}-{msg_idx}",
+                        text=f"Frase estratificada {lbl} cenario {grp_idx} item {msg_idx}",
+                        label=lbl,
+                        scenario_id=f"{lbl}_sc_{grp_idx}",
+                        is_hard_negative=(lbl == "NORMAL" and grp_idx == 1),
+                    )
+                )
+
+    train, val, test = stratified_split(records, val_ratio=0.10, test_ratio=0.10, seed=42)
+    train_fp = {text_fingerprint(r.text) for r in train}
+    val_fp = {text_fingerprint(r.text) for r in val}
+    test_fp = {text_fingerprint(r.text) for r in test}
+    assert train_fp.isdisjoint(val_fp)
+    assert train_fp.isdisjoint(test_fp)
+    assert val_fp.isdisjoint(test_fp)
+
+    all_scenarios = {r.scenario_id for r in records}
+    assert {r.scenario_id for r in train} == all_scenarios
+    assert {r.scenario_id for r in val} == all_scenarios
+    assert {r.scenario_id for r in test} == all_scenarios
 
 
 def test_validate_records_catches_pii() -> None:

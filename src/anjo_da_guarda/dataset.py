@@ -323,6 +323,66 @@ def group_stratified_split(
     return train, val, test
 
 
+def stratified_split(
+    records: Sequence[DatasetRecord],
+    *,
+    val_ratio: float = 0.10,
+    test_ratio: float = 0.10,
+    seed: int = 42,
+) -> tuple[list[DatasetRecord], list[DatasetRecord], list[DatasetRecord]]:
+    """Divide em train/validation/test estratificando por `(label, scenario_id)`.
+
+    Garante que todos os cenários (incluindo todos os hard negatives de `NORMAL`) apareçam
+    proporcionalmente no treino, na validação e no teste, com zero sobreposição de texto.
+    """
+    if not (0.0 < val_ratio < 0.5 and 0.0 < test_ratio < 0.5 and val_ratio + test_ratio < 0.8):
+        raise ValueError("Proporções inválidas para val_ratio/test_ratio.")
+
+    rng = random.Random(seed)
+    by_stratum: dict[tuple[str, str], list[DatasetRecord]] = defaultdict(list)
+    seen_fp: set[str] = set()
+    for rec in records:
+        fp = text_fingerprint(rec.text)
+        if not fp or fp in seen_fp:
+            continue
+        seen_fp.add(fp)
+        by_stratum[(rec.label, rec.scenario_id)].append(rec)
+
+    train: list[DatasetRecord] = []
+    val: list[DatasetRecord] = []
+    test: list[DatasetRecord] = []
+
+    for key in sorted(by_stratum):
+        items = list(by_stratum[key])
+        rng.shuffle(items)
+        n_total = len(items)
+        if n_total >= 5:
+            n_val = max(1, round(n_total * val_ratio))
+            n_test = max(1, round(n_total * test_ratio))
+            while n_val + n_test >= n_total:
+                if n_val >= n_test and n_val > 1:
+                    n_val -= 1
+                elif n_test > 1:
+                    n_test -= 1
+                else:
+                    break
+        elif n_total >= 3:
+            n_val = 1
+            n_test = 1
+        else:
+            n_val = 0
+            n_test = 0
+
+        test.extend(items[:n_test])
+        val.extend(items[n_test : n_test + n_val])
+        train.extend(items[n_test + n_val :])
+
+    rng.shuffle(train)
+    rng.shuffle(val)
+    rng.shuffle(test)
+    return train, val, test
+
+
 def validate_records(
     records: Sequence[DatasetRecord],
     *,
