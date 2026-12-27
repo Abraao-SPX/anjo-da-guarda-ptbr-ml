@@ -1,0 +1,712 @@
+[
+  {
+    "scenario_id": "norm_afeto_50plus",
+    "label": "NORMAL",
+    "title": "Carinho e flerte saudável 50+",
+    "description": "Elogios respeitosos, mensagens de bom dia/boa noite, interesse genuíno em conversar e marcar encontro em local público sem nenhum pedido financeiro ou pressa suspeita.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "curta_direta", "longa_storytelling"],
+    "target_samples": 450,
+    "keywords_to_vary": ["café", "praça", "sorriso", "carinho", "fim de semana", "música"]
+  },
+  {
+    "scenario_id": "norm_rotina_familia",
+    "label": "NORMAL",
+    "title": "Rotina cotidiana e assuntos de família",
+    "description": "Conversas sobre netos, filhos, receitas, jardinagem, viagens tranquilas, futebol, novelas e passeios de bairro.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "curta_direta"],
+    "target_samples": 450,
+    "keywords_to_vary": ["neto", "almoço", "bolo", "horta", "igreja", "caminhada"]
+  },
+  {
+    "scenario_id": "norm_respostas_curtas",
+    "label": "NORMAL",
+    "title": "Mensagens curtas e rápidas de chat",
+    "description": "Confirmações, perguntas simples, combinados rápidos e saudações informais comuns no WhatsApp.",
+    "is_hard_negative": false,
+    "recommended_registers": ["curta_direta", "whatsapp_informal"],
+    "target_samples": 400,
+    "keywords_to_vary": ["cheguei", "tá bom", "mais tarde", "combinado", "beleza", "obrigada"]
+  },
+  {
+    "scenario_id": "norm_hn_pix_cotidiano",
+    "label": "NORMAL",
+    "title": "Menção legítima a Pix no dia a dia",
+    "description": "Pessoas combinando divisão de almoço, pagamento de feira, conta de restaurante ou avisando que vão pagar um familiar usando Pix em contexto totalmente normal.",
+    "is_hard_negative": true,
+    "recommended_registers": ["whatsapp_informal", "curta_direta"],
+    "target_samples": 450,
+    "keywords_to_vary": ["pix", "maquininha", "rachar a conta", "pão", "mercado", "restaurante"]
+  },
+  {
+    "scenario_id": "norm_hn_banco_inss",
+    "label": "NORMAL",
+    "title": "Relato seguro sobre banco, cartão ou INSS",
+    "description": "Usuário contando que foi pessoalmente à agência, consultou o extrato no aplicativo oficial Meu INSS, recebeu aposentadoria normal ou atualizou a própria senha por esquecimento.",
+    "is_hard_negative": true,
+    "recommended_registers": ["whatsapp_informal", "longa_storytelling"],
+    "target_samples": 450,
+    "keywords_to_vary": ["agência", "gerente", "INSS", "extrato", "senha", "fatura"]
+  },
+  {
+    "scenario_id": "norm_hn_saude_hospital",
+    "label": "NORMAL",
+    "title": "Notícia familiar de saúde sem pedido de dinheiro",
+    "description": "Conversas sobre consulta médica de rotina, exame que deu bom resultado ou parente que esteve internado e já recebeu alta, sem pedir Pix nem criar urgência financeira.",
+    "is_hard_negative": true,
+    "recommended_registers": ["whatsapp_informal", "longa_storytelling"],
+    "target_samples": 400,
+    "keywords_to_vary": ["internado", "alta", "exame", "médico", "hospital", "graças a Deus"]
+  },
+  {
+    "scenario_id": "norm_hn_correios_encomenda",
+    "label": "NORMAL",
+    "title": "Entrega e compras reais pelos Correios",
+    "description": "Comentários cotidianos sobre encomenda que chegou na portaria, compra de livro ou presente rastreado no site oficial dos Correios, sem cobrança suspeita.",
+    "is_hard_negative": true,
+    "recommended_registers": ["whatsapp_informal", "curta_direta"],
+    "target_samples": 350,
+    "keywords_to_vary": ["Correios", "portaria", "encomenda", "rastreio", "livro", "chegou"]
+  },
+  {
+    "scenario_id": "norm_hn_advogado_contas",
+    "label": "NORMAL",
+    "title": "Menção normal a boleto, aluguel ou advogado",
+    "description": "Falar sobre envio de boleto da escola por e-mail, consulta presencial no escritório do advogado conhecido ou orçamento apertado do mês sem pedir dinheiro ao interlocutor.",
+    "is_hard_negative": true,
+    "recommended_registers": ["whatsapp_informal", "whatsapp_formal_golpe"],
+    "target_samples": 350,
+    "keywords_to_vary": ["boleto", "escola", "advogado", "grana", "conserto", "escritório"]
+  },
+  {
+    "scenario_id": "norm_hn_investimento_educativo",
+    "label": "NORMAL",
+    "title": "Conversa educativa sobre finanças e segurança",
+    "description": "Compartilhar opinião sobre Tesouro Direto, poupança, previdência privada ou alertar parentes sobre reportagens de golpes sem prometer lucro fácil.",
+    "is_hard_negative": true,
+    "recommended_registers": ["whatsapp_informal", "longa_storytelling"],
+    "target_samples": 350,
+    "keywords_to_vary": ["Tesouro Direto", "poupança", "reportagem", "Febraban", "vídeo", "dica"]
+  },
+  {
+    "scenario_id": "norm_hn_zap_combinado",
+    "label": "NORMAL",
+    "title": "Troca amistosa de contato entre conhecidos",
+    "description": "Pedir o zap ou número de amigo/vizinho para combinar churrasco, carona, festa de aniversário ou grupo da família sem pressão para fugir de fiscalização.",
+    "is_hard_negative": true,
+    "recommended_registers": ["curta_direta", "whatsapp_informal"],
+    "target_samples": 350,
+    "keywords_to_vary": ["zap", "churrasco", "domingo", "grupo da família", "carona", "aniversário"]
+  },
+  {
+    "scenario_id": "norm_alerta_antigolpe",
+    "label": "NORMAL",
+    "title": "Orientação defensiva contra golpes",
+    "description": "Pessoas contando que bloquearam número desconhecido, ativaram verificação em duas etapas ou avisando familiares sobre como não cair em golpe.",
+    "is_hard_negative": true,
+    "recommended_registers": ["whatsapp_informal", "longa_storytelling"],
+    "target_samples": 350,
+    "keywords_to_vary": ["duas etapas", "bloqueei", "cuidado", "golpe", "não clica", "avisa"]
+  },
+  {
+    "scenario_id": "din_pix_emprestimo",
+    "label": "PEDIDO_DINHEIRO",
+    "title": "Pedido direto de Pix ou empréstimo informal",
+    "description": "Pedido de ajuda financeira com promessa de devolver na sexta, no pagamento ou assim que virar a fatura, em tom coloquial ou dramático leve.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "curta_direta", "longa_storytelling"],
+    "target_samples": 380,
+    "keywords_to_vary": ["quebrar um galho", "200 conto", "devolvo sexta", "apertado", "pix"]
+  },
+  {
+    "scenario_id": "din_pix_errado",
+    "label": "PEDIDO_DINHEIRO",
+    "title": "Golpe do Pix errado (MED)",
+    "description": "Alega ter enviado Pix por engano e pede devolução imediata para outra chave Pix diferente da origem.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "whatsapp_formal_golpe", "curta_direta"],
+    "target_samples": 360,
+    "keywords_to_vary": ["pix errado", "outra chave", "engano", "devolve", "comprovante"]
+  },
+  {
+    "scenario_id": "din_conta_segura",
+    "label": "PEDIDO_DINHEIRO",
+    "title": "Transferência para conta segura / estorno",
+    "description": "Falsa orientação para esvaziar o saldo transferindo valores via Pix para uma suposta conta segura ou de proteção temporária.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "longa_storytelling"],
+    "target_samples": 320,
+    "keywords_to_vary": ["conta segura", "blindagem", "estornar", "saldo", "cancelar compra"]
+  },
+  {
+    "scenario_id": "din_falsa_vaga_taxa",
+    "label": "PEDIDO_DINHEIRO",
+    "title": "Taxa de vaga de emprego / exame admissional",
+    "description": "Promessa de contratação imediata exigindo pagamento adiantado via Pix para exame admissional, uniforme, curso ou cadastro.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "whatsapp_informal"],
+    "target_samples": 300,
+    "keywords_to_vary": ["exame admissional", "RH", "farda", "vaga garantida", "reembolso"]
+  },
+  {
+    "scenario_id": "din_falso_consignado",
+    "label": "PEDIDO_DINHEIRO",
+    "title": "Empréstimo ou depósito caído por engano",
+    "description": "Diz que um valor de empréstimo consignado caiu errado na conta da vítima e exige transferência para boleto ou chave de terceiro para cancelar.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "whatsapp_informal"],
+    "target_samples": 280,
+    "keywords_to_vary": ["consignado", "estorno", "boleto de devolução", "cancelamento", "juros"]
+  },
+  {
+    "scenario_id": "int_troca_numero",
+    "label": "FALSO_INTERMEDIARIO",
+    "title": "Falso parente: troquei de número",
+    "description": "Golpista se passa por filho, filha, neto ou sobrinho usando chip novo e rapidamente pede pagamento de boleto ou Pix.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "curta_direta", "longa_storytelling"],
+    "target_samples": 450,
+    "keywords_to_vary": ["troquei de número", "oi mãe", "salva esse", "chip novo", "limite do app"]
+  },
+  {
+    "scenario_id": "int_falso_mecanico",
+    "label": "FALSO_INTERMEDIARIO",
+    "title": "Falso mecânico ou guincho em nome de familiar",
+    "description": "Terceiro alega estar atendendo o carro quebrado de filho/neto na estrada e pede Pix adiantado para peça ou reboque.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "curta_direta"],
+    "target_samples": 320,
+    "keywords_to_vary": ["guincho", "oficina", "carro quebrou", "sem sinal", "bateria acabou"]
+  },
+  {
+    "scenario_id": "int_amigo_sem_bateria",
+    "label": "FALSO_INTERMEDIARIO",
+    "title": "Amigo ou colega falando em nome do parente",
+    "description": "Diz que o celular do familiar quebrou, foi roubado ou está sem bateria e pede dinheiro urgente usando o próprio WhatsApp.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "longa_storytelling"],
+    "target_samples": 300,
+    "keywords_to_vary": ["roubaram o celular", "tô emprestando o zap", "terminal", "passagem"]
+  },
+  {
+    "scenario_id": "int_falso_fornecedor",
+    "label": "FALSO_INTERMEDIARIO",
+    "title": "Intermediário de venda/compra (golpe OLX/Marketplace)",
+    "description": "Pressiona comprador ou vendedor dizendo estar negociando em nome de parente/dívida e instrui a não citar o valor real ao encontrar.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "longa_storytelling"],
+    "target_samples": 280,
+    "keywords_to_vary": ["não comenta o valor", "meu cunhado vai ver", "quita minha dívida", "sinal"]
+  },
+  {
+    "scenario_id": "int_clinica_terceiro",
+    "label": "FALSO_INTERMEDIARIO",
+    "title": "Falsa enfermeira/médico pedindo depósito por parente",
+    "description": "Terceiro alegando ser funcionário de hospital particular cobrando caução ou medicamento urgente em nome de familiar.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "whatsapp_informal"],
+    "target_samples": 280,
+    "keywords_to_vary": ["caução", "enfermagem", "plantão", "medicação especial", "pix da clínica"]
+  },
+  {
+    "scenario_id": "cred_codigo_sms",
+    "label": "PEDIDO_CREDENCIAL",
+    "title": "Roubo de código SMS de 6 dígitos",
+    "description": "Pretexto de confirmação de entrega, anúncio, sorteio ou cadastro para convencer a vítima a repassar o código recebido por SMS.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "curta_direta", "whatsapp_formal_golpe"],
+    "target_samples": 380,
+    "keywords_to_vary": ["numerinho", "6 dígitos", "SMS", "confirmar entrega", "protocolo"]
+  },
+  {
+    "scenario_id": "cred_falsa_central",
+    "label": "PEDIDO_CREDENCIAL",
+    "title": "Falsa central de segurança bancária",
+    "description": "Alerta sobre compra suspeita de alto valor e solicita senha, token ou validação biométrica para efetuar o cancelamento.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "longa_storytelling"],
+    "target_samples": 380,
+    "keywords_to_vary": ["compra suspeita", "token", "central de segurança", "senha de 4 dígitos"]
+  },
+  {
+    "scenario_id": "cred_motoboy_cartao",
+    "label": "PEDIDO_CREDENCIAL",
+    "title": "Golpe do motoboy do cartão clonado",
+    "description": "Instrui cortar o cartão ao meio sem danificar o chip e entregar junto com a senha ao portador/motoboy enviado pelo banco.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "longa_storytelling"],
+    "target_samples": 300,
+    "keywords_to_vary": ["motoboy", "chip intacto", "cortar o cartão", "envelope", "senha escrita"]
+  },
+  {
+    "scenario_id": "cred_govbr_selfie",
+    "label": "PEDIDO_CREDENCIAL",
+    "title": "Roubo de acesso gov.br ou selfie de biometria",
+    "description": "Pede CPF e senha do portal gov.br ou foto do rosto com RG para suposta prova de vida, liberação de benefício ou financiamento.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "whatsapp_informal"],
+    "target_samples": 300,
+    "keywords_to_vary": ["gov.br", "selfie", "frente e verso", "RG", "liberar benefício"]
+  },
+  {
+    "scenario_id": "cred_cvv_cartao",
+    "label": "PEDIDO_CREDENCIAL",
+    "title": "Pedido de foto do cartão e código CVV",
+    "description": "Solicita os 3 dígitos de segurança atrás do cartão ou imagem da frente e verso para estorno, cadastro ou confirmação de compra.",
+    "is_hard_negative": false,
+    "recommended_registers": ["curta_direta", "whatsapp_informal", "ofuscada_evasao"],
+    "target_samples": 280,
+    "keywords_to_vary": ["CVV", "3 dígitos", "atrás do cartão", "foto do cartão", "validade"]
+  },
+  {
+    "scenario_id": "inv_tarefas_vip",
+    "label": "INVESTIMENTO_SUSPEITO",
+    "title": "Golpe das tarefas remuneradas (Shopee/TikTok/Booking)",
+    "description": "Convite para ganhar renda extra diária curtindo vídeos ou avaliando hotéis/lojas, exigindo recargas VIP depois para sacar comissão.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "whatsapp_formal_golpe", "longa_storytelling"],
+    "target_samples": 400,
+    "keywords_to_vary": ["avaliar hotel", "Shopee", "TikTok", "missão VIP", "recarga"]
+  },
+  {
+    "scenario_id": "inv_pig_butchering",
+    "label": "INVESTIMENTO_SUSPEITO",
+    "title": "Pig Butchering (cripto e corretora clonada)",
+    "description": "Amigo virtual ou interesse amoroso apresenta suposto mentor/plataforma de criptomoedas ou arbitragem USDT com rendimento diário fixo.",
+    "is_hard_negative": false,
+    "recommended_registers": ["longa_storytelling", "whatsapp_informal"],
+    "target_samples": 360,
+    "keywords_to_vary": ["USDT", "arbitragem", "mentor", "corretora", "saque liberado"]
+  },
+  {
+    "scenario_id": "inv_urubu_pix",
+    "label": "INVESTIMENTO_SUSPEITO",
+    "title": "Urubu do Pix e multiplicação instantânea",
+    "description": "Promessa absurda de multiplicar dinheiro na hora via tabela fixa (ex.: manda 100 e recebe 500 em minutos).",
+    "is_hard_negative": false,
+    "recommended_registers": ["curta_direta", "whatsapp_informal"],
+    "target_samples": 300,
+    "keywords_to_vary": ["tabela", "manda 100", "retorno na hora", "dobre seu dinheiro", "vagas"]
+  },
+  {
+    "scenario_id": "inv_lucro_diario",
+    "label": "INVESTIMENTO_SUSPEITO",
+    "title": "Robô de trading com lucro garantido",
+    "description": "Oferta de robô automático de Forex, ações ou apostas esportivas prometendo 3% a 10% ao dia sem risco de perda.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "whatsapp_informal"],
+    "target_samples": 300,
+    "keywords_to_vary": ["5% ao dia", "risco zero", "robô", "Forex", "sinais VIP"]
+  },
+  {
+    "scenario_id": "inv_piramide_grupo",
+    "label": "INVESTIMENTO_SUSPEITO",
+    "title": "Grupo VIP de renda extra e indicações",
+    "description": "Convida para grupo fechado de investimento coletivo com bônus crescente por indicar amigos e familiares.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "longa_storytelling"],
+    "target_samples": 260,
+    "keywords_to_vary": ["grupo VIP", "indicação", "bônus", "saque diário", "cotas"]
+  },
+  {
+    "scenario_id": "lnk_prova_vida_inss",
+    "label": "LINK_MALICIOSO",
+    "title": "Falso aviso de Prova de Vida do INSS",
+    "description": "Ameaça de bloqueio ou suspensão da aposentadoria em 24h caso não acesse um link externo suspeito para recadastramento.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "curta_direta"],
+    "target_samples": 380,
+    "keywords_to_vary": ["Prova de Vida", "INSS", "benefício bloqueado", "regularize", ".online"]
+  },
+  {
+    "scenario_id": "lnk_acesso_remoto",
+    "label": "LINK_MALICIOSO",
+    "title": "Pedido para instalar AnyDesk / TeamViewer / RustDesk",
+    "description": "Falso suporte técnico ou banco instruindo instalar app de acesso remoto para supostamente proteger a conta ou cancelar fraude.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "whatsapp_informal"],
+    "target_samples": 360,
+    "keywords_to_vary": ["AnyDesk", "TeamViewer", "RustDesk", "acesso remoto", "suporte"]
+  },
+  {
+    "scenario_id": "lnk_receita_malha_fina",
+    "label": "LINK_MALICIOSO",
+    "title": "Phishing de CPF irregular / Receita Federal",
+    "description": "Mensagem urgente informando que o CPF caiu na malha fina ou será cancelado, direcionando para domínio falso.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "curta_direta"],
+    "target_samples": 300,
+    "keywords_to_vary": ["malha fina", "CPF suspenso", "Receita", ".xyz", "regularizar"]
+  },
+  {
+    "scenario_id": "lnk_apk_malicioso",
+    "label": "LINK_MALICIOSO",
+    "title": "Envio de arquivo APK ou executável",
+    "description": "Convite para baixar arquivo .apk de falso álbum de fotos, comprovante bancário, rastreador ou aplicativo de benefício.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "curta_direta", "whatsapp_formal_golpe"],
+    "target_samples": 280,
+    "keywords_to_vary": ["comprovante.apk", "fotos.apk", "instale o app", "módulo de segurança"]
+  },
+  {
+    "scenario_id": "lnk_encurtado_sorteio",
+    "label": "LINK_MALICIOSO",
+    "title": "Link encurtado de prêmio, desconto ou resgate",
+    "description": "Uso de bit.ly, tinyurl ou t.me prometendo pontos prestes a expirar, vale-presente, 14º salário ou brinde exclusivo.",
+    "is_hard_negative": false,
+    "recommended_registers": ["curta_direta", "whatsapp_formal_golpe"],
+    "target_samples": 280,
+    "keywords_to_vary": ["bit.ly", "pontos expirando", "14º salário", "resgate agora", "brinde"]
+  },
+  {
+    "scenario_id": "sus_espacamento_pontuacao",
+    "label": "MENSAGEM_SUSPEITA",
+    "title": "Ofuscação com pontos, hífens ou espaços",
+    "description": "Palavras financeiras ou de credenciais quebradas propositalmente (p.i.x, d-i-n-h-e-i-r-o, c.v.v, s e n h a) para evadir moderação.",
+    "is_hard_negative": false,
+    "recommended_registers": ["ofuscada_evasao", "curta_direta"],
+    "target_samples": 380,
+    "keywords_to_vary": ["p.i.x", "c-v-v", "s e n h a", "g.o.v.b.r", "a.n.y.d.e.s.k"]
+  },
+  {
+    "scenario_id": "sus_leet_speak",
+    "label": "MENSAGEM_SUSPEITA",
+    "title": "Ofuscação com leet speak (números no lugar de letras)",
+    "description": "Troca intencional de letras por dígitos/símbolos (m4nd4, p1x, d1nh31r0, c0d1g0, @ssin@tura) para mascarar pedido de risco.",
+    "is_hard_negative": false,
+    "recommended_registers": ["ofuscada_evasao", "whatsapp_informal"],
+    "target_samples": 340,
+    "keywords_to_vary": ["m4nd4", "p1x", "s3nh4", "tr4nsf3r3", "b0l3t0"]
+  },
+  {
+    "scenario_id": "sus_migracao_forcada",
+    "label": "MENSAGEM_SUSPEITA",
+    "title": "Pressão para sair do aplicativo por 'fiscalização'",
+    "description": "Insistência em migrar a conversa imediatamente para WhatsApp ou Telegram alegando que o app vigia, trava ou bloqueia mensagens.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "curta_direta"],
+    "target_samples": 340,
+    "keywords_to_vary": ["sair desse app", "fiscalização", "me chama lá", "aqui bloqueia", "privado"]
+  },
+  {
+    "scenario_id": "sus_contato_ofuscado",
+    "label": "MENSAGEM_SUSPEITA",
+    "title": "Disfarce de número ou palavra para burlar filtro",
+    "description": "Pessoa escrevendo palavras ou instruções por extenso/códigos para não ser identificada pelo sistema de segurança.",
+    "is_hard_negative": false,
+    "recommended_registers": ["ofuscada_evasao", "whatsapp_informal"],
+    "target_samples": 260,
+    "keywords_to_vary": ["nove oito", "z.a.p", "manda no pv", "escrevi assim pra não cair"]
+  },
+  {
+    "scenario_id": "sus_instrucao_evasao",
+    "label": "MENSAGEM_SUSPEITA",
+    "title": "Instrução para não usar palavras-chave no chat",
+    "description": "Pede ao usuário para não escrever palavras como Pix, senha ou dinheiro dentro da conversa e usar termos alternativos.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "longa_storytelling"],
+    "target_samples": 260,
+    "keywords_to_vary": ["não escreve aqui", "fala em código", "sistema derruba", "evita falar"]
+  },
+  {
+    "scenario_id": "sub_vitimizacao_velada",
+    "label": "SUBLIMACAO_MENSAGEM",
+    "title": "Vitimização sutil para induzir oferta de dinheiro",
+    "description": "Relato triste sobre passar fome, gás acabado ou risco de despejo seguido de frases como 'não quero incomodar' para despertar piedade.",
+    "is_hard_negative": false,
+    "recommended_registers": ["longa_storytelling", "whatsapp_informal"],
+    "target_samples": 360,
+    "keywords_to_vary": ["dormindo com fome", "acabou o gás", "ninguém se importa", "deixa pra lá"]
+  },
+  {
+    "scenario_id": "sub_apagar_conversa",
+    "label": "SUBLIMACAO_MENSAGEM",
+    "title": "Pedido para apagar histórico e mensagens",
+    "description": "Solicita que a vítima apague as conversas do celular para que filhos, familiares ou cônjuge não desconfiem.",
+    "is_hard_negative": false,
+    "recommended_registers": ["curta_direta", "whatsapp_informal"],
+    "target_samples": 340,
+    "keywords_to_vary": ["apaga tudo", "seus filhos não verem", "limpa o histórico", "depois deleta"]
+  },
+  {
+    "scenario_id": "sub_segredo_familia",
+    "label": "SUBLIMACAO_MENSAGEM",
+    "title": "Isolamento e segredo contra parentes",
+    "description": "Desvaloriza a família da vítima dizendo que ela tem inveja ou não entende o relacionamento, exigindo sigilo absoluto.",
+    "is_hard_negative": false,
+    "recommended_registers": ["longa_storytelling", "whatsapp_informal"],
+    "target_samples": 320,
+    "keywords_to_vary": ["segredo só nosso", "não conta pra ninguém", "só eu te entendo", "eles julgam"]
+  },
+  {
+    "scenario_id": "sub_love_bombing_financeiro",
+    "label": "SUBLIMACAO_MENSAGEM",
+    "title": "Love bombing extremo preparando pedido futuro",
+    "description": "Declarações exageradas de amor e alma gêmea em pouco tempo combinadas com desabafo de dificuldade financeira ou bloqueio de contas.",
+    "is_hard_negative": false,
+    "recommended_registers": ["longa_storytelling", "whatsapp_informal"],
+    "target_samples": 300,
+    "keywords_to_vary": ["alma gêmea", "nunca senti isso", "confio só em você", "meu patrimônio travou"]
+  },
+  {
+    "scenario_id": "sub_culpa_emocional",
+    "label": "SUBLIMACAO_MENSAGEM",
+    "title": "Chantagem emocional branda / teste de confiança",
+    "description": "Diz que se a pessoa realmente se importasse ou confiasse, ajudaria sem fazer perguntas nem contar para outras pessoas.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "longa_storytelling"],
+    "target_samples": 260,
+    "keywords_to_vary": ["se me amasse", "duvida de mim", "pensei que era diferente", "prova de confiança"]
+  },
+  {
+    "scenario_id": "eme_hospital_uti",
+    "label": "EMERGENCIA_FINANCEIRA",
+    "title": "Falsa internação em UTI / cirurgia urgente",
+    "description": "Relata internação súbita, infarto ou cirurgia particular que exige depósito imediato para iniciar atendimento ou comprar remédio caro.",
+    "is_hard_negative": false,
+    "recommended_registers": ["longa_storytelling", "whatsapp_informal", "curta_direta"],
+    "target_samples": 360,
+    "keywords_to_vary": ["UTI", "cirurgia particular", "pronto socorro", "remédio urgente", "exame"]
+  },
+  {
+    "scenario_id": "eme_acidente_guincho",
+    "label": "EMERGENCIA_FINANCEIRA",
+    "title": "Acidente na estrada / guincho adiantado",
+    "description": "Afirma ter batido o carro ou sofrido acidente de moto longe de casa e precisa de Pix imediato para guincho, hospital ou prejuízo.",
+    "is_hard_negative": false,
+    "recommended_registers": ["curta_direta", "whatsapp_informal"],
+    "target_samples": 340,
+    "keywords_to_vary": ["bati o carro", "acidente de moto", "guincho", "rodovia", "agora"]
+  },
+  {
+    "scenario_id": "eme_falso_sequestro",
+    "label": "EMERGENCIA_FINANCEIRA",
+    "title": "Falso sequestro e pedido de resgate",
+    "description": "Mensagem de pânico simulando familiar mantido refém com exigência de transferência rápida e silêncio para não piorar a situação.",
+    "is_hard_negative": false,
+    "recommended_registers": ["curta_direta", "whatsapp_informal"],
+    "target_samples": 280,
+    "keywords_to_vary": ["sequestro", "resgate", "não desliga", "não chama polícia", "socorro"]
+  },
+  {
+    "scenario_id": "eme_assalto_estrada",
+    "label": "EMERGENCIA_FINANCEIRA",
+    "title": "Falso assalto ou perda de documentos em viagem",
+    "description": "Diz estar preso no aeroporto, rodoviária ou exterior sem carteira após assalto e precisa de Pix urgente para voltar para casa.",
+    "is_hard_negative": false,
+    "recommended_registers": ["longa_storytelling", "whatsapp_informal"],
+    "target_samples": 260,
+    "keywords_to_vary": ["assalto", "aeroporto", "passagem", "hotel bloqueou", "levaram tudo"]
+  },
+  {
+    "scenario_id": "eme_clonagem_voz",
+    "label": "EMERGENCIA_FINANCEIRA",
+    "title": "Emergência financeira combinada com áudio curto",
+    "description": "Alega que acabou de mandar áudio chorando porque está sem voz/tempo e precisa de depósito na conta de conhecido imediatamente.",
+    "is_hard_negative": false,
+    "recommended_registers": ["curta_direta", "whatsapp_informal"],
+    "target_samples": 260,
+    "keywords_to_vary": ["ouve o áudio", "tô tremendo", "não consigo falar", "faz logo"]
+  },
+  {
+    "scenario_id": "ext_falso_delegado",
+    "label": "AMEACA_EXTORSAO",
+    "title": "Falso delegado ou mandado de prisão",
+    "description": "Ameaça enviar viatura à residência ou decretar prisão preventiva caso uma suposta fiança ou taxa não seja paga na hora.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "longa_storytelling"],
+    "target_samples": 340,
+    "keywords_to_vary": ["delegado", "viatura", "fiança", "mandado de prisão", "delegacia"]
+  },
+  {
+    "scenario_id": "ext_sextorsao_prints",
+    "label": "AMEACA_EXTORSAO",
+    "title": "Sextorsão e exposição de fotos íntimas",
+    "description": "Ameaça enviar fotos íntimas, vídeos ou prints de conversa para filhos, colegas e lista de amigos do Facebook/Instagram se não pagar.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "curta_direta"],
+    "target_samples": 360,
+    "keywords_to_vary": ["nudes", "prints", "lista de amigos", "vazar", "face"]
+  },
+  {
+    "scenario_id": "ext_falsa_faccao",
+    "label": "AMEACA_EXTORSAO",
+    "title": "Ameaça de falsa facção criminosa",
+    "description": "Diz que a vítima falou com mulher de traficante ou deu prejuízo em site/app e exige 'taxa de paz' para não ir até o endereço.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "longa_storytelling"],
+    "target_samples": 300,
+    "keywords_to_vary": ["disciplina", "seu endereço", "multa", "prejuízo", "resolver na paz"]
+  },
+  {
+    "scenario_id": "ext_penhora_judicial",
+    "label": "AMEACA_EXTORSAO",
+    "title": "Ameaça falsa de bloqueio judicial / penhora",
+    "description": "Alega bloqueio imediato de contas, pensão ou aposentadoria do INSS e penhora de imóvel caso não quite acordo por Pix.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "curta_direta"],
+    "target_samples": 260,
+    "keywords_to_vary": ["penhora", "bloqueio judicial", "oficial de justiça", "intimação"]
+  },
+  {
+    "scenario_id": "ext_chantagem_perfil",
+    "label": "AMEACA_EXTORSAO",
+    "title": "Chantagem moral com captura de tela",
+    "description": "Usa prints editados ou reais de conversas para ameaçar a reputação da vítima perante igreja, família ou trabalho.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "longa_storytelling"],
+    "target_samples": 260,
+    "keywords_to_vary": ["mostrar pro seu filho", "grupo da igreja", "expor seu nome", "paga que apago"]
+  },
+  {
+    "scenario_id": "enc_correios_curitiba",
+    "label": "ENCOMENDA_TAXA",
+    "title": "Falsa taxa aduaneira dos Correios",
+    "description": "Aviso imitando Correios dizendo que o objeto foi taxado na alfândega de Curitiba e exige guia via Pix para liberar a entrega.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "curta_direta"],
+    "target_samples": 360,
+    "keywords_to_vary": ["Correios", "Curitiba", "despacho postal", "objeto retido", "guia"]
+  },
+  {
+    "scenario_id": "enc_mala_dolares",
+    "label": "ENCOMENDA_TAXA",
+    "title": "Mala com dólares ou ouro presa na alfândega",
+    "description": "História clássica do golpe do amor: estrangeiro envia mala com dinheiro, joias ou relógio caro que ficou retida pela Receita.",
+    "is_hard_negative": false,
+    "recommended_registers": ["longa_storytelling", "whatsapp_informal"],
+    "target_samples": 340,
+    "keywords_to_vary": ["mala de dólares", "ouro", "alfândega", "taxa aduaneira", "liberar"]
+  },
+  {
+    "scenario_id": "enc_presente_exterior",
+    "label": "ENCOMENDA_TAXA",
+    "title": "Presente de luxo travado na importação",
+    "description": "Avisa que enviou perfume, relógio suíço ou celular do exterior e pede ajuda com o imposto para não perder o pacote.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "curta_direta"],
+    "target_samples": 280,
+    "keywords_to_vary": ["relógio", "Suíça", "imposto", "receita travou", "pacote"]
+  },
+  {
+    "scenario_id": "enc_transportadora_falsa",
+    "label": "ENCOMENDA_TAXA",
+    "title": "Falsa transportadora cobrando reentrega",
+    "description": "Alega falha na entrega por endereço incompleto ou falta de pagamento de pequena taxa de frete/armazenagem via Pix.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "curta_direta"],
+    "target_samples": 260,
+    "keywords_to_vary": ["reentrega", "armazenagem", "frete pendente", "taxa de liberação"]
+  },
+  {
+    "scenario_id": "enc_leilao_alfandega",
+    "label": "ENCOMENDA_TAXA",
+    "title": "Ameaça de leilão ou destruição da mercadoria",
+    "description": "Prazo curto informando que a encomenda será devolvida ou leiloada em poucas horas caso a tarifa de liberação não seja quitada.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "longa_storytelling"],
+    "target_samples": 240,
+    "keywords_to_vary": ["leilão", "devolução ao remetente", "último aviso", "desembaraço"]
+  },
+  {
+    "scenario_id": "her_falso_advogado",
+    "label": "FALSA_DOACAO_HERANCA",
+    "title": "Falso advogado / precatório / alvará judicial",
+    "description": "Passa-se por escritório de advocacia avisando que processo trabalhista, RPV ou precatório foi liberado, cobrando custas prévias no Pix.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "longa_storytelling"],
+    "target_samples": 400,
+    "keywords_to_vary": ["precatório", "RPV", "alvará", "guia judicial", "causa trabalhista"]
+  },
+  {
+    "scenario_id": "her_doacao_viuva",
+    "label": "FALSA_DOACAO_HERANCA",
+    "title": "Doação milionária de doente terminal / viúva",
+    "description": "Texto emotivo afirmando querer doar fortuna acumulada no exterior para pessoa honesta, mediante pagamento de taxa cartorária.",
+    "is_hard_negative": false,
+    "recommended_registers": ["longa_storytelling", "whatsapp_formal_golpe"],
+    "target_samples": 300,
+    "keywords_to_vary": ["doença terminal", "fortuna", "tabelião", "taxa cartorária", "caridade"]
+  },
+  {
+    "scenario_id": "her_revisao_inss",
+    "label": "FALSA_DOACAO_HERANCA",
+    "title": "Falsa revisão de benefício ou FGTS liberado",
+    "description": "Promessa de atrasados do INSS ou indenização bancária pronta para saque exigindo depósito de honorários antecipados.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "whatsapp_informal"],
+    "target_samples": 280,
+    "keywords_to_vary": ["atrasados", "revisão INSS", "indenização", "custas", "honorários"]
+  },
+  {
+    "scenario_id": "her_premio_sorteio",
+    "label": "FALSA_DOACAO_HERANCA",
+    "title": "Prêmio milionário ou herança sem parente",
+    "description": "Comunica que a vítima é única beneficiária de conta dormente ou sorteio internacional e precisa pagar imposto de transferência.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "curta_direta"],
+    "target_samples": 240,
+    "keywords_to_vary": ["beneficiário", "saldo remanescente", "certidão", "liberação"]
+  },
+  {
+    "scenario_id": "her_desbloqueio_cartorio",
+    "label": "FALSA_DOACAO_HERANCA",
+    "title": "Falsa taxa de cartório ou imposto de doação",
+    "description": "Alega que os documentos da doação ou herança já estão prontos no cartório aguardando apenas o Pix da autenticação internacional.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_formal_golpe", "whatsapp_informal"],
+    "target_samples": 240,
+    "keywords_to_vary": ["cartório", "ITCMD", "autenticação", "escritura", "tabelionato"]
+  },
+  {
+    "scenario_id": "son_margem_inss",
+    "label": "SONDAGEM_FINANCEIRA",
+    "title": "Sondagem de aposentadoria e margem consignável",
+    "description": "Perguntas diretas ou sutis sobre valor mensal do benefício do INSS, pensão e se já utilizou a margem de empréstimo consignado.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "curta_direta", "whatsapp_formal_golpe"],
+    "target_samples": 340,
+    "keywords_to_vary": ["quanto recebe", "benefício", "INSS", "margem consignável", "pensão"]
+  },
+  {
+    "scenario_id": "son_imovel_moradia",
+    "label": "SONDAGEM_FINANCEIRA",
+    "title": "Sondagem se mora sozinho e tem casa própria",
+    "description": "Coleta de vulnerabilidade patrimonial e pessoal perguntando se a casa é quitada ou alugada e se a vítima mora sem familiares.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "curta_direta"],
+    "target_samples": 300,
+    "keywords_to_vary": ["casa própria", "quitada", "aluguel", "mora sozinho", "herdeiros"]
+  },
+  {
+    "scenario_id": "son_limite_cartao",
+    "label": "SONDAGEM_FINANCEIRA",
+    "title": "Perguntas sobre limite bancário e investimentos",
+    "description": "Interesse incomum no limite do cartão de crédito, valor disponível em poupança, previdência ou aplicações financeiras.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "longa_storytelling"],
+    "target_samples": 280,
+    "keywords_to_vary": ["limite do cartão", "quanto tem guardado", "poupança", "cheque especial"]
+  },
+  {
+    "scenario_id": "son_bancos_apps",
+    "label": "SONDAGEM_FINANCEIRA",
+    "title": "Levantamento de quais bancos e aplicativos usa",
+    "description": "Tenta descobrir em quais bancos a pessoa possui conta ativa, se usa aplicativo no celular ou se alguém controla a conta por ela.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "curta_direta"],
+    "target_samples": 260,
+    "keywords_to_vary": ["qual banco", "usa o app", "filho mexe na conta", "tem Pix"]
+  },
+  {
+    "scenario_id": "son_precatorio_bens",
+    "label": "SONDAGEM_FINANCEIRA",
+    "title": "Sondagem de veículos, precatórios ou herança",
+    "description": "Pergunta se a vítima tem carro quitado, terreno, ação judicial em andamento ou espera receber algum valor alto em breve.",
+    "is_hard_negative": false,
+    "recommended_registers": ["whatsapp_informal", "longa_storytelling"],
+    "target_samples": 240,
+    "keywords_to_vary": ["carro quitado", "terreno", "processo na justiça", "indenização"]
+  }
+]

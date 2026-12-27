@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anjo-da-guarda-ptbr-ml"
+version = "0.1.0"
+description = "Detector open source de sinais de golpes e engenharia social em PT-BR (Dataset curado sem PII + BERTimbau calibrado em ONNX INT8 + Space CPU)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Abraão Silva Paixão" },
+]
+keywords = ["nlp", "pt-br", "anti-fraud", "social-engineering", "onnx", "huggingface", "bertimbau"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: Apache Software License",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+inference = [
+    "numpy>=1.26.0",
+    "onnxruntime>=1.18.0",
+    "tokenizers>=0.19.0",
+    "huggingface_hub>=0.24.0",
+]
+api = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "pydantic>=2.7.0",
+]
+train = [
+    "torch>=2.3.0",
+    "transformers>=4.44.0",
+    "datasets>=2.20.0",
+    "accelerate>=0.33.0",
+    "scikit-learn>=1.5.0",
+    "pandas>=2.2.0",
+    "pyarrow>=16.0.0",
+    "optimum[onnxruntime]>=1.21.0",
+    "huggingface_hub>=0.24.0",
+]
+space = [
+    "gradio>=5.0.0",
+    "numpy>=1.26.0",
+    "onnxruntime>=1.18.0",
+    "tokenizers>=0.19.0",
+    "huggingface_hub>=0.24.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.7.0",
+]
+
+[project.scripts]
+anjo-da-guarda = "anjo_da_guarda.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]

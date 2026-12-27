@@ -1,0 +1,44 @@
+# Ambiente virtual Python
+.venv/
+venv/
+env/
+
+# Caches e builds Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+
+# Artefatos pesados de treino e modelos locais (publicados no Hugging Face Hub)
+artifacts/
+models/
+data/generated/
+*.onnx
+*.onnx.data
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.joblib
+*.parquet
+*.ckpt
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
