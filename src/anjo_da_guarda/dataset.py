@@ -94,11 +94,10 @@ def jaccard_similarity(a: frozenset[str], b: frozenset[str]) -> float:
     return len(a & b) / len(a | b)
 
 
-def _minhash_signature(grams: frozenset[str]) -> tuple[int, ...]:
-    """Calcula assinatura MinHash determinística de 16 hashes a partir de n-gramas."""
-    if not grams:
+def _minhash_signature_from_hashes(base_hashes: frozenset[int]) -> tuple[int, ...]:
+    """Calcula assinatura MinHash determinística de 16 hashes a partir de hashes inteiros."""
+    if not base_hashes:
         return (0,) * len(_MINHASH_SEEDS)
-    base_hashes = [zlib.crc32(g.encode("utf-8")) & 0xFFFFFFFF for g in grams]
     signature: list[int] = []
     for mult, offset in _MINHASH_SEEDS:
         min_val = _MINHASH_PRIME
@@ -110,16 +109,27 @@ def _minhash_signature(grams: frozenset[str]) -> tuple[int, ...]:
     return tuple(signature)
 
 
+def _minhash_signature(grams: frozenset[str]) -> tuple[int, ...]:
+    """Calcula assinatura MinHash determinística de 16 hashes a partir de n-gramas."""
+    if not grams:
+        return (0,) * len(_MINHASH_SEEDS)
+    return _minhash_signature_from_hashes(
+        frozenset(zlib.crc32(g.encode("utf-8")) & 0xFFFFFFFF for g in grams)
+    )
+
+
 def deduplicate_records(
     records: Sequence[DatasetRecord],
     *,
     jaccard_threshold: float = 0.82,
     ngram_size: int = 4,
+    max_bucket_scan: int = 256,
 ) -> tuple[list[DatasetRecord], int]:
     """Remove duplicatas exatas e quase-duplicatas em tempo O(N) via MinHash LSH (4 bandas × 4 hashes)."""
     kept: list[DatasetRecord] = []
     seen_fp: set[str] = set()
-    kept_grams: list[frozenset[str]] = []
+    kept_hashes: list[frozenset[int]] = []
+    kept_lens: list[int] = []
     band_buckets: list[dict[tuple[int, ...], list[int]]] = [
         defaultdict(list) for _ in range(_LSH_BANDS)
     ]
@@ -131,19 +141,35 @@ def deduplicate_records(
             removed += 1
             continue
 
-        grams = char_ngrams(rec.text, n=ngram_size)
-        sig = _minhash_signature(grams)
+        if len(fp) < ngram_size:
+            hash_set = frozenset({zlib.crc32(fp.encode("utf-8")) & 0xFFFFFFFF})
+        else:
+            hash_set = frozenset(
+                zlib.crc32(fp[i : i + ngram_size].encode("utf-8")) & 0xFFFFFFFF
+                for i in range(len(fp) - ngram_size + 1)
+            )
+        len_cur = len(hash_set)
+        sig = _minhash_signature_from_hashes(hash_set)
         band_keys = [sig[b * _LSH_ROWS : (b + 1) * _LSH_ROWS] for b in range(_LSH_BANDS)]
 
         candidate_indices: set[int] = set()
         for b_idx, key in enumerate(band_keys):
             bucket = band_buckets[b_idx].get(key)
             if bucket:
-                candidate_indices.update(bucket)
+                # Limita varredura em buckets gigantes (clusters patológicos de template)
+                sample = bucket[-max_bucket_scan:] if len(bucket) > max_bucket_scan else bucket
+                candidate_indices.update(sample)
 
         is_near_dup = False
         for idx in candidate_indices:
-            if jaccard_similarity(grams, kept_grams[idx]) >= jaccard_threshold:
+            other_len = kept_lens[idx]
+            min_len = len_cur if len_cur < other_len else other_len
+            max_len = other_len if len_cur < other_len else len_cur
+            if max_len == 0 or (min_len / max_len) < jaccard_threshold:
+                continue
+            inter = len(hash_set & kept_hashes[idx])
+            union = len_cur + other_len - inter
+            if union > 0 and (inter / union) >= jaccard_threshold:
                 is_near_dup = True
                 break
 
@@ -154,7 +180,8 @@ def deduplicate_records(
         new_idx = len(kept)
         seen_fp.add(fp)
         kept.append(rec)
-        kept_grams.append(grams)
+        kept_hashes.append(hash_set)
+        kept_lens.append(len_cur)
         for b_idx, key in enumerate(band_keys):
             band_buckets[b_idx][key].append(new_idx)
 
